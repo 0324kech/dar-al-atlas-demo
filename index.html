@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dar Al Atlas Immobilier — Immobilier de Prestige au Maroc (Demo Concept)</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Modern UI Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0F172A',
+            slateDeep: '#1E293B',
+            alabaster: '#FAF8F5',
+            sand: '#F5F2EB',
+            terracotta: '#C27D4B',
+            gold: '#D4A359',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'luxury': '0 20px 50px -15px rgba(15, 23, 42, 0.12)',
+            'luxury-dark': '0 25px 60px -15px rgba(0, 0, 0, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Minimal Custom Keyframes for Smooth Card & Modal Transitions -->
+  <style>
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in-up {
+      animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    /* Custom scrollbar for refined feel */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C27D4B;
+    }
+  </style>
+</head>
+
+<body class="bg-alabaster text-midnight font-sans antialiased selection:bg-terracotta/20 selection:text-midnight overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- 1. HEADER & NAVIGATION (Sticky, Glass/Dark Slate transition)          -->
+  <!-- ===================================================================== -->
+  <header id="main-header" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-midnight/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo + Moroccan Arch SVG + Demo Concept Badge -->
+        <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold/20 to-terracotta/20 border border-gold/40 flex items-center justify-center text-gold group-hover:border-gold transition-colors">
+            <!-- Geometric Moroccan Arch Icon -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 21V11C4 7.5 8 4 12 2C16 4 20 7.5 20 11V21" />
+              <path d="M8 21V13C8 10.8 9.8 9 12 8C14.2 9 16 10.8 16 13V21" />
+              <line x1="2" y1="21" x2="22" y2="21" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-2.5">
+              <span class="font-serif text-xl sm:text-2xl font-semibold tracking-wide text-alabaster">Dar Al Atlas</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-widest bg-gold/15 text-gold border border-gold/30">
+                Demo Concept
+              </span>
+            </div>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-slate-400 hidden sm:block">Immobilier de Prestige</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#biens" class="text-sm font-medium text-slate-200 hover:text-gold transition-colors">Nos Biens</a>
+          <a href="#services" class="text-sm font-medium text-slate-200 hover:text-gold transition-colors">Services</a>
+          <a href="#estimation" class="text-sm font-medium text-slate-200 hover:text-gold transition-colors">Estimation</a>
+          <a href="#contact" class="text-sm font-medium text-slate-200 hover:text-gold transition-colors">Contact</a>
+        </nav>
+
+        <!-- Desktop CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="openEstimationModal()"
+            class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-gradient-to-r from-terracotta to-gold text-white shadow-md hover:shadow-lg hover:brightness-110 transition-all cursor-pointer"
+          >
+            <span>Estimer mon bien</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+
+          <!-- Mobile Hamburger Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Ouvrir le menu"
+            onclick="toggleMobileMenu()"
+            class="md:hidden p-2.5 rounded-xl text-slate-200 hover:text-gold hover:bg-white/10 transition-colors"
+          >
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-midnight border-t border-white/10 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+      <a href="#biens" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-gold transition-colors">Nos Biens</a>
+      <a href="#services" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-gold transition-colors">Services</a>
+      <a href="#estimation" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-gold transition-colors">Estimation</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-gold transition-colors">Contact</a>
+      <div class="pt-2">
+        <button
+          type="button"
+          onclick="toggleMobileMenu(); openEstimationModal();"
+          class="w-full py-3 px-4 rounded-xl text-center text-sm font-semibold bg-gradient-to-r from-terracotta to-gold text-white shadow-md"
+        >
+          Estimer mon bien
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HERO SECTION (Architectural & Modern Style)                        -->
+  <!-- ===================================================================== -->
+  <section id="hero" class="relative min-h-[92vh] flex items-center pt-28 pb-20 bg-midnight overflow-hidden">
+    <!-- Background Luxury Villa Architecture Photo -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85"
+        alt="Villa d'architecture contemporaine au Maroc"
+        onerror="this.style.display='none'"
+        class="w-full h-full object-cover object-center opacity-40 scale-105"
+      />
+      <!-- Deep Slate & Architectural Gradient Overlay -->
+      <div class="absolute inset-0 bg-gradient-to-b from-midnight/85 via-midnight/75 to-midnight"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-midnight/90 via-transparent to-midnight/60"></div>
+    </div>
+
+    <!-- Subtle Architectural Decorative Lines -->
+    <div class="absolute inset-0 pointer-events-none z-0 opacity-15">
+      <div class="max-w-7xl mx-auto h-full border-x border-gold/30"></div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="max-w-4xl">
+        <!-- Eyebrow Label -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-gold/30 backdrop-blur-sm mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Immobilier de Prestige • Maroc</span>
+        </div>
+
+        <!-- Main H1 Title -->
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-alabaster leading-[1.12] tracking-tight mb-6">
+          Trouvez votre bien d’exception au Maroc —
+          <span class="italic text-gold font-medium">Villas, Riads &amp; Appartements</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed mb-10 font-light">
+          Une sélection confidentielle de propriétés d'architecture remarquable à Marrakech, Casablanca, Rabat et Tanger. Accompagnement sur-mesure pour l'acquisition, la vente et la location haut de gamme.
+        </p>
+      </div>
+
+      <!-- Integrated Quick Search & Category Filter Bar -->
+      <div class="bg-white/10 backdrop-blur-xl border border-white/15 rounded-2xl p-4 sm:p-6 shadow-luxury-dark max-w-5xl">
+        <!-- Top Row: Category Pills + Transaction Toggle -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-5 border-b border-white/10">
+          <!-- Category Filter Buttons -->
+          <div class="flex flex-wrap items-center gap-2" id="hero-category-filters">
+            <button type="button" data-category="Tous" onclick="applyHeroFilter('Tous')" class="hero-cat-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-gold text-midnight shadow-sm cursor-pointer">
+              Tous
+            </button>
+            <button type="button" data-category="Villa" onclick="applyHeroFilter('Villa')" class="hero-cat-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white/5 text-slate-200 hover:bg-white/15 cursor-pointer">
+              Villas
+            </button>
+            <button type="button" data-category="Appartement" onclick="applyHeroFilter('Appartement')" class="hero-cat-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white/5 text-slate-200 hover:bg-white/15 cursor-pointer">
+              Appartements
+            </button>
+            <button type="button" data-category="Riad" onclick="applyHeroFilter('Riad')" class="hero-cat-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white/5 text-slate-200 hover:bg-white/15 cursor-pointer">
+              Riads
+            </button>
+          </div>
+
+          <!-- Transaction Toggle (Tous / Vente / Location) -->
+          <div class="inline-flex items-center p-1 rounded-xl bg-midnight/60 border border-white/10 self-start sm:self-auto">
+            <button type="button" data-tx="Tous" onclick="setTransactionFilter('Tous')" class="tx-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white/15 text-white cursor-pointer">
+              Tous
+            </button>
+            <button type="button" data-tx="Vente" onclick="setTransactionFilter('Vente')" class="tx-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white cursor-pointer">
+              Vente
+            </button>
+            <button type="button" data-tx="Location" onclick="setTransactionFilter('Location')" class="tx-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white cursor-pointer">
+              Location
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Search Input + Explore Button -->
+        <form onsubmit="handleHeroSearch(event)" class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+            </div>
+            <input
+              id="hero-search-input"
+              type="text"
+              placeholder="Rechercher par ville ou quartier (ex : Guéliz, Anfa, Palmeraie, Marina...)"
+              oninput="handleSearchInput(this.value)"
+              class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-midnight/70 border border-white/15 text-alabaster placeholder-slate-400 text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all"
+            />
+          </div>
+          <button
+            type="submit"
+            class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-terracotta to-gold text-white font-semibold text-sm shadow-lg hover:brightness-110 transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>Découvrir les biens</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <!-- Key Metrics Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-12 pt-8 border-t border-white/10 max-w-4xl">
+        <div>
+          <p class="font-serif text-3xl text-gold font-semibold">120+</p>
+          <p class="text-xs text-slate-400 uppercase tracking-wider mt-1">Biens d'exception</p>
+        </div>
+        <div>
+          <p class="font-serif text-3xl text-gold font-semibold">4 Villes</p>
+          <p class="text-xs text-slate-400 uppercase tracking-wider mt-1">Marrakech • Casa • Rabat • Tanger</p>
+        </div>
+        <div>
+          <p class="font-serif text-3xl text-gold font-semibold">98%</p>
+          <p class="text-xs text-slate-400 uppercase tracking-wider mt-1">Clients satisfaits</p>
+        </div>
+        <div>
+          <p class="font-serif text-3xl text-gold font-semibold">24h</p>
+          <p class="text-xs text-slate-400 uppercase tracking-wider mt-1">Réponse dédiée</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. CATALOGUE DE BIENS (#biens — 6 Interactive Properties)             -->
+  <!-- ===================================================================== -->
+  <section id="biens" class="py-20 sm:py-28 bg-alabaster">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header & Synchronized Controls -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta mb-2">Portfolio Exclusif</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-midnight">
+            Nos Biens d'Exception
+          </h2>
+          <p id="results-count" class="text-sm text-slate-500 mt-2 font-medium">
+            6 biens d'exception disponibles
+          </p>
+        </div>
+
+        <!-- Synchronized Filter Controls -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap items-center gap-2" id="catalogue-category-filters">
+            <button type="button" data-category="Tous" onclick="setCategoryFilter('Tous')" class="cat-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-midnight text-alabaster shadow-sm cursor-pointer">
+              Tous
+            </button>
+            <button type="button" data-category="Villa" onclick="setCategoryFilter('Villa')" class="cat-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white text-slate-600 border border-slate-200 hover:border-terracotta/50 hover:text-midnight cursor-pointer">
+              Villas
+            </button>
+            <button type="button" data-category="Appartement" onclick="setCategoryFilter('Appartement')" class="cat-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white text-slate-600 border border-slate-200 hover:border-terracotta/50 hover:text-midnight cursor-pointer">
+              Appartements
+            </button>
+            <button type="button" data-category="Riad" onclick="setCategoryFilter('Riad')" class="cat-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white text-slate-600 border border-slate-200 hover:border-terracotta/50 hover:text-midnight cursor-pointer">
+              Riads
+            </button>
+          </div>
+
+          <!-- Transaction Filter Pills -->
+          <div class="inline-flex items-center p-1 rounded-xl bg-sand border border-slate-200/80 self-start sm:self-auto">
+            <button type="button" data-tx="Tous" onclick="setTransactionFilter('Tous')" class="cat-tx-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-midnight shadow-sm cursor-pointer">
+              Tous
+            </button>
+            <button type="button" data-tx="Vente" onclick="setTransactionFilter('Vente')" class="cat-tx-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 hover:text-midnight cursor-pointer">
+              Vente
+            </button>
+            <button type="button" data-tx="Location" onclick="setTransactionFilter('Location')" class="cat-tx-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 hover:text-midnight cursor-pointer">
+              Location
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Properties Grid (Rendered dynamically via JS) -->
+      <div id="properties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Cards injected by renderProperties() -->
+      </div>
+
+      <!-- Empty State (Shown if search/filter yields 0 results) -->
+      <div id="empty-state" class="hidden text-center py-16 px-6 bg-sand rounded-2xl border border-slate-200/70">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-white flex items-center justify-center text-terracotta shadow-sm">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+        </div>
+        <h3 class="font-serif text-2xl font-semibold text-midnight mb-2">Aucun bien ne correspond à votre recherche</h3>
+        <p class="text-sm text-slate-500 mb-6">Essayez de modifier vos filtres ou de réinitialiser la recherche pour voir tout notre catalogue.</p>
+        <button
+          type="button"
+          onclick="resetAllFilters()"
+          class="px-5 py-2.5 rounded-xl bg-midnight text-alabaster text-sm font-medium hover:bg-slateDeep transition-colors cursor-pointer"
+        >
+          Réinitialiser les filtres
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. SERVICES SECTION (#services)                                       -->
+  <!-- ===================================================================== -->
+  <section id="services" class="py-20 sm:py-24 bg-sand border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-14">
+        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta mb-2">Savoir-Faire &amp; Accompagnement</p>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-midnight mb-4">
+          Nos Services Sur-Mesure
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          De la recherche confidentielle à la signature notariale, notre équipe vous accompagne à chaque étape de votre projet immobilier au Maroc.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Service 1 -->
+        <div class="bg-alabaster p-7 rounded-2xl border border-slate-200/80 hover:border-terracotta/40 hover:shadow-luxury transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-midnight text-gold flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold text-midnight mb-2.5">Acquisition &amp; Vente</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Accès privilégié aux villas, riads et penthouses off-market à Marrakech, Casablanca et dans les plus belles régions du Royaume.
+          </p>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="bg-alabaster p-7 rounded-2xl border border-slate-200/80 hover:border-terracotta/40 hover:shadow-luxury transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-midnight text-gold flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold text-midnight mb-2.5">Gestion Locative</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Valorisation de votre patrimoine, sélection rigoureuse des locataires et conciergerie haut de gamme pour une rentabilité sereine.
+          </p>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="bg-alabaster p-7 rounded-2xl border border-slate-200/80 hover:border-terracotta/40 hover:shadow-luxury transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-midnight text-gold flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold text-midnight mb-2.5">Estimation &amp; Conseil</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Analyse précise du marché local, étude comparative et stratégie de positionnement pour vendre au meilleur prix.
+          </p>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="bg-alabaster p-7 rounded-2xl border border-slate-200/80 hover:border-terracotta/40 hover:shadow-luxury transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-midnight text-gold flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold text-midnight mb-2.5">Juridique &amp; Notarial</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Sécurisation complète des titres fonciers, accompagnement fiscal pour résidents et MRE, et coordination notariale.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. ESTIMATION BANNER SECTION (#estimation)                            -->
+  <!-- ===================================================================== -->
+  <section id="estimation" class="py-20 sm:py-24 bg-alabaster">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative overflow-hidden rounded-3xl bg-midnight p-8 sm:p-14 lg:p-16 shadow-luxury-dark border border-white/10">
+        <!-- Subtle Gold Accent Glow -->
+        <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-gold/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-terracotta/15 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-semibold uppercase tracking-[0.2em] mb-5">
+              Évaluation Confidentielle
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-alabaster leading-tight mb-4">
+              Estimez la valeur de votre bien au Maroc
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Propriétaire d'une villa, d'un riad ou d'un appartement de standing ? Obtenez une fourchette indicative immédiate suivie d'une expertise personnalisée par nos conseillers Dar Al Atlas.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+            <button
+              type="button"
+              onclick="openEstimationModal()"
+              class="px-8 py-4 rounded-xl bg-gradient-to-r from-terracotta to-gold text-white font-semibold text-sm sm:text-base shadow-lg hover:brightness-110 transition-all flex items-center justify-center gap-2.5 cursor-pointer"
+            >
+              <span>Estimer votre bien</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+            <span class="text-xs text-slate-400 text-center">Gratuit • Sans engagement • Réponse instantanée</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. CONTACT & FOOTER (#contact)                                        -->
+  <!-- ===================================================================== -->
+  <footer id="contact" class="bg-midnight text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+
+        <!-- Brand Column -->
+        <div class="lg:col-span-1">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="font-serif text-2xl font-semibold text-alabaster">Dar Al Atlas</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-widest bg-gold/15 text-gold border border-gold/30">Demo Concept</span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed mb-5">
+            Maison de conseil en immobilier de prestige au Maroc. Architecture contemporaine, riads d'exception et propriétés rares.
+          </p>
+          <p class="text-xs text-slate-500">
+            contact@daralatlas-demo.ma<br />
+            +212 5 24 00 00 00
+          </p>
+        </div>
+
+        <!-- Marrakech Agency -->
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-gold mb-4">Agence Marrakech</h4>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Avenue Mohammed VI, Quartier Guéliz<br />
+            40000 Marrakech, Maroc
+          </p>
+          <p class="text-xs text-slate-400 mt-2">Lun – Sam : 09h30 – 19h00</p>
+        </div>
+
+        <!-- Casablanca Agency -->
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-gold mb-4">Agence Casablanca</h4>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Boulevard d'Anfa, Anfa Supérieur<br />
+            20050 Casablanca, Maroc
+          </p>
+          <p class="text-xs text-slate-400 mt-2">Lun – Sam : 09h30 – 19h00</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-gold mb-4">Navigation</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#biens" class="hover:text-gold transition-colors">Nos Biens</a></li>
+            <li><a href="#services" class="hover:text-gold transition-colors">Services</a></li>
+            <li><a href="#estimation" class="hover:text-gold transition-colors">Estimation</a></li>
+            <li>
+              <button type="button" onclick="openEstimationModal()" class="hover:text-gold transition-colors cursor-pointer">
+                Estimer un bien
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright & Demo Disclaimer -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 Dar Al Atlas Immobilier. Tous droits réservés.</p>
+        <p class="text-center sm:text-right">
+          <span class="text-gold/80 font-medium">Demo Concept</span> — Site vitrine de démonstration à vocation illustrative (biens et tarifs fictifs).
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: PLANIFIER UNE VISITE (Pre-filled with selected property)     -->
+  <!-- ===================================================================== -->
+  <div id="visit-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-midnight/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg bg-alabaster rounded-2xl shadow-luxury-dark border border-slate-200 overflow-hidden animate-fade-in-up max-h-[92vh] overflow-y-auto">
+      <!-- Modal Header -->
+      <div class="bg-midnight px-6 py-5 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">Rendez-vous Privé</p>
+          <h3 class="font-serif text-2xl font-semibold text-alabaster">Planifier une visite</h3>
+        </div>
+        <button type="button" onclick="closeVisitModal()" aria-label="Fermer" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body: Form View -->
+      <form id="visit-form" onsubmit="submitVisitForm(event)" class="p-6 space-y-4">
+        <!-- Pre-filled Property Field -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Bien sélectionné</label>
+          <input
+            id="visit-property-display"
+            type="text"
+            readonly
+            class="w-full px-4 py-3 rounded-xl bg-sand border border-terracotta/35 text-midnight font-semibold text-sm focus:outline-none"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="visit-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nom complet *</label>
+            <input
+              id="visit-name"
+              type="text"
+              required
+              placeholder="Ex : Youssef Benali"
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-midnight focus:outline-none focus:border-terracotta focus:ring-1 focus:ring-terracotta"
+            />
+          </div>
+          <div>
+            <label for="visit-phone" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Téléphone *</label>
+            <input
+              id="visit-phone"
+              type="tel"
+              required
+              placeholder="+212 6 00 00 00 00"
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-midnight focus:outline-none focus:border-terracotta focus:ring-1 focus:ring-terracotta"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="visit-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Email (optionnel)</label>
+            <input
+              id="visit-email"
+              type="email"
+              placeholder="vous@exemple.com"
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-midnight focus:outline-none focus:border-terracotta focus:ring-1 focus:ring-terracotta"
+            />
+          </div>
+          <div>
+            <label for="visit-date" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Date souhaitée</label>
+            <input
+              id="visit-date"
+              type="date"
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-midnight focus:outline-none focus:border-terracotta focus:ring-1 focus:ring-terracotta"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="visit-message" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Message / Préférences</label>
+          <textarea
+            id="visit-message"
+            rows="3"
+            placeholder="Créneau horaire souhaité, questions particulières..."
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-midnight focus:outline-none focus:border-terracotta focus:ring-1 focus:ring-terracotta resize-none"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-xl bg-gradient-to-r from-terracotta to-gold text-white font-semibold text-sm shadow-md hover:brightness-110 transition-all cursor-pointer"
+        >
+          Confirmer la demande de visite
+        </button>
+      </form>
+
+      <!-- Modal Body: Confirmation View -->
+      <div id="visit-confirmation" class="hidden p-8 text-center">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+          </svg>
+        </div>
+        <h4 class="font-serif text-2xl font-semibold text-midnight mb-2">Demande enregistrée</h4>
+        <p id="visit-confirmation-text" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
+        <button
+          type="button"
+          onclick="closeVisitModal()"
+          class="px-6 py-2.5 rounded-xl bg-midnight text-alabaster text-sm font-medium hover:bg-slateDeep transition-colors cursor-pointer"
+        >
+          Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: ESTIMER VOTRE BIEN (Instant Indicative Range Calculator)     -->
+  <!-- ===================================================================== -->
+  <div id="estimation-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-midnight/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg bg-alabaster rounded-2xl shadow-luxury-dark border border-slate-200 overflow-hidden animate-fade-in-up max-h-[92vh] overflow-y-auto">
+      <!-- Modal Header -->
+      <div class="bg-midnight px-6 py-5 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">Expertise Immobilière</p>
+          <h3 class="font-serif text-2xl font-semibold text-alabaster">Estimer votre bien</h3>
+        </div>
+        <button type="button" onclick="closeEstimationModal()" aria-label="Fermer" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Estimation Form -->
+      <form id="estimation-form" onsubmit="submitEstimationForm(event)" class="p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="est-type" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Type de bien *</label>
+            <select
+              id="est-type"
+              required
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-midnight focus:outline-none focus:border-terracotta focus:ring-1 focus:ring-terracotta"
+            >
+              <option value="Villa">Villa</option>
+              <option value="Appartement">Appartement</option>
+              <option value="Riad">Riad</option>
+              <option value="Terrain">Terrain</option>
+            </select>
+          </div>
+          <div>
+            <label for="est-city" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Ville / Quartier *</label>
+            <input
+              id="est-city"
+              type="text"
+              required
+              placeholder="Ex : Guéliz, Marrakech"
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-midnight focus:outline-none focus:border-terracotta focus:ring-1 focus:ring-terracotta"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="est-surface" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Surface approx. (m²) *</label>
+            <input
+              id="est-surface"
+              type="number"
+              min="30"
+              max="10000"
+              required
+              placeholder="Ex : 250"
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-midnight focus:outline-none focus:border-terracotta focus:ring-1 focus:ring-terracotta"
+            />
+          </div>
+          <div>
+            <label for="est-rooms" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nombre de chambres</label>
+            <input
+              id="est-rooms"
+              type="number"
+              min="0"
+              max="20"
+              value="3"
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-midnight focus:outline-none focus:border-terracotta focus:ring-1 focus:ring-terracotta"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200/80">
+          <div>
+            <label for="est-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nom complet *</label>
+            <input
+              id="est-name"
+              type="text"
+              required
+              placeholder="Ex : Salma Idrissi"
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-midnight focus:outline-none focus:border-terracotta focus:ring-1 focus:ring-terracotta"
+            />
+          </div>
+          <div>
+            <label for="est-phone" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Téléphone *</label>
+            <input
+              id="est-phone"
+              type="tel"
+              required
+              placeholder="+212 6 00 00 00 00"
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-midnight focus:outline-none focus:border-terracotta focus:ring-1 focus:ring-terracotta"
+            />
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-xl bg-gradient-to-r from-terracotta to-gold text-white font-semibold text-sm shadow-md hover:brightness-110 transition-all cursor-pointer"
+        >
+          Calculer l'estimation indicative
+        </button>
+      </form>
+
+      <!-- Estimation Result View -->
+      <div id="estimation-result" class="hidden p-7 text-center">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2">Fourchette Indicative</p>
+        <div id="estimation-range" class="font-serif text-3xl sm:text-4xl font-bold text-midnight mb-3"></div>
+        <p id="estimation-summary" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button
+            type="button"
+            onclick="resetEstimationModal()"
+            class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-sand transition-colors cursor-pointer"
+          >
+            Nouvelle estimation
+          </button>
+          <button
+            type="button"
+            onclick="closeEstimationModal()"
+            class="px-6 py-2.5 rounded-xl bg-midnight text-alabaster text-sm font-medium hover:bg-slateDeep transition-colors cursor-pointer"
+          >
+            Fermer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC (Vanilla JavaScript)                                -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * 1. PROPERTY CATALOGUE DATA (6 Curated Moroccan Luxury Properties)
+     */
+    const properties = [
+      {
+        id: 1,
+        title: "Villa Palmeraie Oasis",
+        category: "Villa",
+        transaction: "Vente",
+        price: "8 900 000 DH",
+        location: "Palmeraie, Marrakech",
+        surface: 650,
+        bedrooms: 5,
+        image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1000&q=80",
+        fallback: "https://placehold.co/800x600/0F172A/D4A359?text=Villa+Palmeraie+Oasis"
+      },
+      {
+        id: 2,
+        title: "Penthouse Horizon Guéliz",
+        category: "Appartement",
+        transaction: "Vente",
+        price: "2 450 000 DH",
+        location: "Guéliz, Marrakech",
+        surface: 185,
+        bedrooms: 3,
+        image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80",
+        fallback: "https://placehold.co/800x600/1E293B/D4A359?text=Penthouse+Gueliz"
+      },
+      {
+        id: 3,
+        title: "Riad Dar Zellige Authentique",
+        category: "Riad",
+        transaction: "Vente",
+        price: "4 200 000 DH",
+        location: "Médina, Marrakech",
+        surface: 320,
+        bedrooms: 6,
+        image: "https://images.unsplash.com/photo-1590073242678-70ee3fc28e8e?auto=format&fit=crop&w=1000&q=80",
+        fallback: "https://placehold.co/800x600/0F172A/C27D4B?text=Riad+Dar+Zellige"
+      },
+      {
+        id: 4,
+        title: "Villa Contemporaine Anfa Supérieur",
+        category: "Villa",
+        transaction: "Vente",
+        price: "14 500 000 DH",
+        location: "Anfa, Casablanca",
+        surface: 820,
+        bedrooms: 6,
+        image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80",
+        fallback: "https://placehold.co/800x600/1E293B/D4A359?text=Villa+Anfa+Superieur"
+      },
+      {
+        id: 5,
+        title: "Appartement Vue Océan Marina",
+        category: "Appartement",
+        transaction: "Location",
+        price: "12 000 DH/mois",
+        location: "Marina, Casablanca",
+        surface: 140,
+        bedrooms: 2,
+        image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80",
+        fallback: "https://placehold.co/800x600/0F172A/D4A359?text=Appartement+Marina"
+      },
+      {
+        id: 6,
+        title: "Riad Patio & Bassin Koutoubia",
+        category: "Riad",
+        transaction: "Location",
+        price: "28 000 DH/mois",
+        location: "Kasbah, Marrakech",
+        surface: 290,
+        bedrooms: 4,
+        image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1000&q=80",
+        fallback: "https://placehold.co/800x600/1E293B/C27D4B?text=Riad+Koutoubia"
+      }
+    ];
+
+    /**
+     * 2. APPLICATION STATE
+     */
+    const state = {
+      category: "Tous",
+      transaction: "Tous",
+      searchQuery: ""
+    };
+
+    /**
+     * 3. RENDER PROPERTIES GRID
+     */
+    function renderProperties() {
+      const grid = document.getElementById("properties-grid");
+      const emptyState = document.getElementById("empty-state");
+      const countEl = document.getElementById("results-count");
+
+      const query = state.searchQuery.trim().toLowerCase();
+
+      const filtered = properties.filter((prop) => {
+        const matchCategory = state.category === "Tous" || prop.category === state.category;
+        const matchTx = state.transaction === "Tous" || prop.transaction === state.transaction;
+        const matchQuery =
+          !query ||
+          prop.title.toLowerCase().includes(query) ||
+          prop.location.toLowerCase().includes(query) ||
+          prop.category.toLowerCase().includes(query);
+
+        return matchCategory && matchTx && matchQuery;
+      });
+
+      // Update live result count
+      const plural = filtered.length > 1 ? "biens d'exception disponibles" : "bien d'exception disponible";
+      countEl.textContent = `${filtered.length} ${plural}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = filtered
+        .map((prop, idx) => {
+          const txBadgeClass =
+            prop.transaction === "Vente"
+              ? "bg-midnight/90 text-gold border border-gold/30"
+              : "bg-terracotta text-white";
+
+          return `
+            <article class="group bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-luxury transition-all duration-300 flex flex-col animate-fade-in-up" style="animation-delay: ${idx * 60}ms">
+              <!-- Image Container -->
+              <div class="relative h-64 overflow-hidden bg-slateDeep">
+                <img
+                  src="${prop.image}"
+                  alt="${prop.title}"
+                  onerror="this.onerror=null; this.src='${prop.fallback}';"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-midnight/60 via-transparent to-transparent"></div>
+
+                <!-- Badges -->
+                <div class="absolute top-4 left-4 flex items-center gap-2">
+                  <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-white/95 text-midnight backdrop-blur-sm shadow-sm">
+                    ${prop.category}
+                  </span>
+                  <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider ${txBadgeClass} shadow-sm">
+                    ${prop.transaction}
+                  </span>
+                </div>
+
+                <!-- Price Tag overlay on image bottom -->
+                <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                  <p class="font-serif text-2xl font-bold text-white drop-shadow-md">
+                    ${prop.price}
+                  </p>
+                </div>
+              </div>
+
+              <!-- Card Content -->
+              <div class="p-6 flex flex-col flex-1">
+                <!-- Location -->
+                <div class="flex items-center gap-1.5 text-terracotta text-xs font-semibold uppercase tracking-wider mb-2">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                  </svg>
+                  <span>${prop.location}</span>
+                </div>
+
+                <!-- Title -->
+                <h3 class="font-serif text-2xl font-semibold text-midnight mb-4 group-hover:text-terracotta transition-colors">
+                  ${prop.title}
+                </h3>
+
+                <!-- Specs Row -->
+                <div class="grid grid-cols-2 gap-3 py-3.5 border-y border-slate-100 mb-5 text-sm text-slate-600">
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                    </svg>
+                    <span class="font-medium text-midnight">${prop.surface} m²</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75" />
+                    </svg>
+                    <span class="font-medium text-midnight">${prop.bedrooms} Chambres</span>
+                  </div>
+                </div>
+
+                <!-- Action Button -->
+                <button
+                  type="button"
+                  onclick="openVisitModal(${prop.id})"
+                  class="mt-auto w-full py-3 px-4 rounded-xl bg-midnight text-alabaster text-sm font-semibold hover:bg-terracotta transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span>Demander une visite</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    /**
+     * 4. FILTER & SEARCH HANDLERS (Synchronized between Hero and Catalogue)
+     */
+    function syncFilterUI() {
+      // Hero category buttons
+      document.querySelectorAll(".hero-cat-btn").forEach((btn) => {
+        const isActive = btn.dataset.category === state.category;
+        btn.className = isActive
+          ? "hero-cat-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-gold text-midnight shadow-sm cursor-pointer"
+          : "hero-cat-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white/5 text-slate-200 hover:bg-white/15 cursor-pointer";
+      });
+
+      // Catalogue category buttons
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        const isActive = btn.dataset.category === state.category;
+        btn.className = isActive
+          ? "cat-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-midnight text-alabaster shadow-sm cursor-pointer"
+          : "cat-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white text-slate-600 border border-slate-200 hover:border-terracotta/50 hover:text-midnight cursor-pointer";
+      });
+
+      // Hero transaction buttons
+      document.querySelectorAll(".tx-btn").forEach((btn) => {
+        const isActive = btn.dataset.tx === state.transaction;
+        btn.className = isActive
+          ? "tx-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white/15 text-white cursor-pointer"
+          : "tx-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white cursor-pointer";
+      });
+
+      // Catalogue transaction buttons
+      document.querySelectorAll(".cat-tx-btn").forEach((btn) => {
+        const isActive = btn.dataset.tx === state.transaction;
+        btn.className = isActive
+          ? "cat-tx-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-midnight shadow-sm cursor-pointer"
+          : "cat-tx-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-500 hover:text-midnight cursor-pointer";
+      });
+    }
+
+    function setCategoryFilter(category) {
+      state.category = category;
+      syncFilterUI();
+      renderProperties();
+    }
+
+    function applyHeroFilter(category) {
+      setCategoryFilter(category);
+      document.getElementById("biens").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function setTransactionFilter(tx) {
+      state.transaction = tx;
+      syncFilterUI();
+      renderProperties();
+    }
+
+    function handleSearchInput(val) {
+      state.searchQuery = val;
+      renderProperties();
+    }
+
+    function handleHeroSearch(e) {
+      e.preventDefault();
+      renderProperties();
+      document.getElementById("biens").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetAllFilters() {
+      state.category = "Tous";
+      state.transaction = "Tous";
+      state.searchQuery = "";
+      document.getElementById("hero-search-input").value = "";
+      syncFilterUI();
+      renderProperties();
+    }
+
+    /**
+     * 5. MOBILE MENU TOGGLE
+     */
+    function toggleMobileMenu() {
+      const menu = document.getElementById("mobile-menu");
+      const openIcon = document.getElementById("menu-icon-open");
+      const closeIcon = document.getElementById("menu-icon-close");
+      menu.classList.toggle("hidden");
+      openIcon.classList.toggle("hidden");
+      closeIcon.classList.toggle("hidden");
+    }
+
+    /**
+     * 6. MODAL 1: PLANIFIER UNE VISITE
+     */
+    function openVisitModal(propertyId) {
+      const prop = properties.find((p) => p.id === propertyId);
+      if (!prop) return;
+
+      const modal = document.getElementById("visit-modal");
+      const form = document.getElementById("visit-form");
+      const confirmation = document.getElementById("visit-confirmation");
+      const propertyDisplay = document.getElementById("visit-property-display");
+
+      form.reset();
+      form.classList.remove("hidden");
+      confirmation.classList.add("hidden");
+
+      propertyDisplay.value = `${prop.title} — ${prop.location} (${prop.price})`;
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeVisitModal() {
+      const modal = document.getElementById("visit-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function submitVisitForm(e) {
+      e.preventDefault();
+      const propertyLabel = document.getElementById("visit-property-display").value;
+      const name = document.getElementById("visit-name").value.trim();
+      const phone = document.getElementById("visit-phone").value.trim();
+
+      document.getElementById("visit-form").classList.add("hidden");
+      const confirmation = document.getElementById("visit-confirmation");
+      const textEl = document.getElementById("visit-confirmation-text");
+
+      textEl.innerHTML = `Merci <strong>${name}</strong>. Votre demande de visite pour <strong>${propertyLabel}</strong> a bien été transmise. Un conseiller Dar Al Atlas vous contactera très prochainement au <strong>${phone}</strong>.`;
+
+      confirmation.classList.remove("hidden");
+    }
+
+    /**
+     * 7. MODAL 2: ESTIMER VOTRE BIEN
+     */
+    function openEstimationModal() {
+      const modal = document.getElementById("estimation-modal");
+      resetEstimationModal();
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeEstimationModal() {
+      const modal = document.getElementById("estimation-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function resetEstimationModal() {
+      const form = document.getElementById("estimation-form");
+      const result = document.getElementById("estimation-result");
+      form.reset();
+      form.classList.remove("hidden");
+      result.classList.add("hidden");
+    }
+
+    function formatDH(amount) {
+      return new Intl.NumberFormat("fr-MA").format(Math.round(amount / 10000) * 10000) + " DH";
+    }
+
+    function submitEstimationForm(e) {
+      e.preventDefault();
+      const type = document.getElementById("est-type").value;
+      const city = document.getElementById("est-city").value.trim();
+      const surface = parseFloat(document.getElementById("est-surface").value) || 150;
+      const name = document.getElementById("est-name").value.trim();
+      const phone = document.getElementById("est-phone").value.trim();
+
+      // Indicative Moroccan luxury price per m² (Demo formula)
+      const baseRateByType = {
+        Villa: 16500,
+        Appartement: 14500,
+        Riad: 13500,
+        Terrain: 4800
+      };
+
+      const cityLower = city.toLowerCase();
+      let locationMultiplier = 1.0;
+      if (cityLower.includes("anfa") || cityLower.includes("casablanca")) locationMultiplier = 1.25;
+      else if (cityLower.includes("palmeraie") || cityLower.includes("marrakech") || cityLower.includes("guéliz")) locationMultiplier = 1.15;
+      else if (cityLower.includes("rabat") || cityLower.includes("souissi")) locationMultiplier = 1.2;
+
+      const estimatedMid = surface * (baseRateByType[type] || 13000) * locationMultiplier;
+      const low = estimatedMid * 0.9;
+      const high = estimatedMid * 1.1;
+
+      document.getElementById("estimation-range").textContent = `${formatDH(low)} – ${formatDH(high)}`;
+      document.getElementById("estimation-summary").innerHTML = `Estimation indicative pour votre <strong>${type}</strong> de <strong>${surface} m²</strong> à <strong>${city}</strong>.<br/><br/>Merci <strong>${name}</strong>, un expert Dar Al Atlas vous contactera au <strong>${phone}</strong> pour affiner cette évaluation sur place.`;
+
+      document.getElementById("estimation-form").classList.add("hidden");
+      document.getElementById("estimation-result").classList.remove("hidden");
+    }
+
+    // Close modals when clicking outside the modal card or pressing Escape
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeVisitModal();
+        closeEstimationModal();
+      }
+    });
+
+    document.getElementById("visit-modal").addEventListener("click", (e) => {
+      if (e.target.id === "visit-modal") closeVisitModal();
+    });
+
+    document.getElementById("estimation-modal").addEventListener("click", (e) => {
+      if (e.target.id === "estimation-modal") closeEstimationModal();
+    });
+
+    // Initial render on page load
+    document.addEventListener("DOMContentLoaded", () => {
+      syncFilterUI();
+      renderProperties();
+    });
+  </script>
+</body>
+</html>
